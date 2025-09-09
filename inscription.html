@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulaire Internat 2025/2026</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+    .form-container {
+      background: #fff;
+      padding: 25px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 700px;
+    }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 12px;
+      display: block;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    input[type="file"] {
+      border: none;
+    }
+    textarea {
+      resize: vertical;
+    }
+    button {
+      background: #3498db;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .required {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Demande d’inscription à l’internat<br>Année universitaire 2025/2026</h2>
+    
+    <form action="https://n8n_webhook_url/webhook/inscription" method="POST" enctype="multipart/form-data">
+      <label>CNE <span class="required">*</span></label>
+      <input type="text" name="cne" required>
+      
+      <label>CIN <span class="required">*</span></label>
+      <input type="text" name="cin" required>
+
+      <label>Email <span class="required">*</span></label>
+      <input type="email" name="email" required>
+      
+      <label>NOM <span class="required">*</span></label>
+      <input type="text" name="nom" required>
+
+      <label>PRÉNOM <span class="required">*</span></label>
+      <input type="text" name="prenom" required>
+
+      <label>Photo <span class="required">*</span></label>
+      <input type="file" name="photo" accept="image/*" required>
+
+      <label>Adresse CIN <span class="required">*</span></label>
+      <input type="text" name="adresse_cin" required>
+
+      <label>Fonction père <span class="required">*</span></label>
+      <input type="text" name="fonction_pere" required>
+
+      <label>Fonction mère <span class="required">*</span></label>
+      <input type="text" name="fonction_mere" required>
+
+      <label>Raison pour bénéficier de l’internat <span class="required">*</span></label>
+      <textarea name="raison" rows="3" required></textarea>
+
+      <label>Filière <span class="required">*</span></label>
+      <select name="filiere" required>
+        <option value="">-- Choisir une filière --</option>
+        <option>Génie informatique</option>
+        <option>Génie électrique</option>
+        <option>Génie des procédés</option>
+        <option>Génie mécanique</option>
+        <option>BFA</option>
+        <option>GFC</option>
+        <option>EBM</option>
+        <option>MDO</option>
+      </select>
+
+      <button type="submit">Envoyer la demande</button>
+    </form>
+  </div>
+</body>
+</html>
